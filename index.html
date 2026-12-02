@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naughty or Nice: Holder List</title>
+<style>
+:root{--bg:#0b1220;--card:#131c2e;--line:#243049;--tx:#e8eefc;--mute:#8d9bb8;--nice:#3ddc84;--naughty:#ff5d5d;--gold:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1a2a4a,var(--bg));color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+h1{margin:0;font-size:clamp(28px,6vw,44px);letter-spacing:-.02em}
+h1 .n{color:var(--naughty)}h1 .g{color:var(--nice)}
+.sub{color:var(--mute);margin:6px 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text],input[type=password],input[type=number]{flex:1;min-width:0;background:#0d1626;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:11px 12px;font:inherit}
+button{background:var(--gold);color:#1a1300;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--tx);border:1px solid var(--line);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+details{margin-top:12px;color:var(--mute)}summary{cursor:pointer}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.set label{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#0d1626;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:24px}.stat span{color:var(--mute);font-size:12px}
+.bar{height:10px;border-radius:6px;overflow:hidden;background:var(--naughty);margin-top:12px;display:flex}
+.bar i{display:block;height:100%;background:var(--nice)}
+.tabs{display:flex;gap:6px;margin:14px 0 8px;flex-wrap:wrap}
+.tabs button{padding:8px 12px}.tabs button.on{background:var(--gold);color:#1a1300}
+.list{display:flex;flex-direction:column;gap:6px}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:#0d1626;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rk{color:var(--mute);font-variant-numeric:tabular-nums}
+.w a{color:var(--tx);text-decoration:none;font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all}
+.w small{display:block;color:var(--mute)}
+.badge{font-weight:700;font-size:12px;padding:5px 9px;border-radius:999px;white-space:nowrap;text-align:center}
+.badge.nice{background:#10351f;color:var(--nice)}.badge.naughty{background:#3a1616;color:var(--naughty)}
+.badge small{display:block;font-weight:500;opacity:.8}
+.mine{outline:2px solid var(--gold)}
+#msg{color:var(--mute);margin:8px 0}#msg.err{color:var(--naughty)}
+.foot{color:var(--mute);font-size:12px;margin-top:24px}
+@media (prefers-reduced-motion:no-preference){.flake{position:fixed;top:-10px;color:#fff;opacity:.6;animation:fall linear infinite;pointer-events:none}@keyframes fall{to{transform:translateY(105vh)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="n">Naughty</span> or <span class="g">Nice</span> 🎅</h1>
+  <p class="sub" id="tag">Paste a Solana token contract address and every holder gets sorted onto Santa's list.</p>
+
+  <div class="card">
+    <div class="row">
+      <input type="text" id="ca" placeholder="Token contract address (CA)" autocomplete="off" spellcheck="false">
+      <button id="go">Scan holders</button>
+    </div>
+    <details>
+      <summary>Settings</summary>
+      <div class="set">
+        <label>Helius API key (optional, gets ALL holders; free at helius.dev)
+          <input type="password" id="key" placeholder="paste key" autocomplete="off"></label>
+        <label>Share of holders marked Nice: <b id="nv">50</b>%
+          <input type="range" id="nice" min="5" max="95" value="50"></label>
+        <label>Skip top wallets (pool / bonding curve)
+          <input type="number" id="skip" min="0" max="20" value="1"></label>
+        <label>Max holders to load
+          <input type="number" id="max" min="1000" max="20000" step="1000" value="5000"></label>
+      </div>
+    </details>
+    <div id="msg"></div>
+  </div>
+
+  <div id="res" hidden>
+    <div class="card">
+      <div id="tok" style="font-weight:700;margin-bottom:10px"></div>
+      <div class="stats">
+        <div class="stat"><b id="sH">0</b><span>holders listed</span></div>
+        <div class="stat"><b id="sN" style="color:var(--nice)">0</b><span>nice</span></div>
+        <div class="stat"><b id="sB" style="color:var(--naughty)">0</b><span>naughty</span></div>
+        <div class="stat"><b id="sS">0%</b><span>supply held by nice</span></div>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="row" style="margin-top:12px">
+        <input type="text" id="me" placeholder="Check your own wallet address">
+        <button class="ghost" id="reroll">Re-roll list</button>
+        <button class="ghost" id="link">Copy link</button>
+        <button class="ghost" id="csv">Download CSV</button>
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button data-f="all" class="on">All</button><button data-f="nice">Nice</button><button data-f="naughty">Naughty</button>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="more" hidden>Show more</button></div>
+  </div>
+
+  <p class="foot">For fun only. Every verdict is random (a hash of the wallet, token and a salt) and says nothing about real wallet behavior. Not financial advice. The same wallet always gets the same verdict until the list is re-rolled.</p>
+</div>
+
+<script>
+const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const NICE = ['Left cookies for Santa','Diamond hands','Never sold the dip','Wrapped gifts early','Shared the alpha','Helped a newbie','Held through the snowstorm','Sent a thank-you card','Bought and forgot'];
+const NAUGHTY = ['Put coal in a stocking','Paper hands','Sold before the pump','Ate the cookies and the milk','Re-gifted the bag','Peeked at the presents','Sold the top, bought the bottom','Ignored the chimney rules','Tangled the lights'];
+const $ = id => document.getElementById(id);
+const S = { rows: [], mint: '', sym: '', salt: '0', filter: 'all', shown: 100, supply: 0 };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const short = a => a.slice(0, 4) + '…' + a.slice(-4);
+const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n.toFixed(2);
+function h53(str, seed = 0) {
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+}
+function verdict(owner) {
+  const r = (h53(S.mint + '|' + owner + '|' + S.salt) % 10000) / 10000, nice = r < (+$('nice').value) / 100;
+  const list = nice ? NICE : NAUGHTY;
+  return { nice, why: list[h53(owner + S.salt + 'why') % list.length] };
+}
+const keyVal = () => $('key').value.trim();
+const rpcUrl = () => keyVal() ? 'https://mainnet.helius-rpc.com/?api-key=' + encodeURIComponent(keyVal()) : 'https://api.mainnet-beta.solana.com';
+async function rpc(method, params) {
+  const r = await fetch(rpcUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+  if (r.status === 429 || r.status === 403) throw new Error('RPC rate-limited. Add a free Helius key in Settings.');
+  const j = await r.json();
+  if (j.error) throw new Error(j.error.message || 'RPC error');
+  return j.result;
+}
+const setMsg = (t, err) => { $('msg').textContent = t; $('msg').className = err ? 'err' : ''; };
+
+async function scan() {
+  const mint = $('ca').value.trim();
+  if (!B58.test(mint)) return setMsg('That is not a valid Solana address (wrong length or illegal characters).', true);
+  $('go').disabled = true; $('res').hidden = true; S.mint = mint; S.rows = []; S.shown = 100;
+  try {
+    setMsg('Reading token…');
+    const sup = (await rpc('getTokenSupply', [mint])).value, dec = sup.decimals;
+    S.supply = sup.uiAmount || Number(sup.amount) / Math.pow(10, dec);
+    S.sym = ''; try { const d = await (await fetch('https://api.dexscreener.com/latest/dex/tokens/' + mint)).json(); const p = d.pairs && d.pairs[0]; if (p) S.sym = '$' + p.baseToken.symbol + ' (' + p.baseToken.name + ')'; } catch (e) {}
+    const by = new Map(), max = Math.max(1000, +$('max').value || 5000);
+    if (keyVal()) {
+      for (let page = 1; by.size < max; page++) {
+        setMsg('Loading holders… ' + by.size.toLocaleString());
+        const res = await rpc('getTokenAccounts', { mint, page, limit: 1000 }), ta = res.token_accounts || [];
+        ta.forEach(t => by.set(t.owner, (by.get(t.owner) || 0n) + BigInt(t.amount)));
+        if (ta.length < 1000) break;
+      }
+    } else {
+      setMsg('Loading top holders (no API key: top 20 only)…');
+      const top = (await rpc('getTokenLargestAccounts', [mint])).value || [];
+      const accs = (await rpc('getMultipleAccounts', [top.map(t => t.address), { encoding: 'jsonParsed' }])).value || [];
+      accs.forEach((a, i) => { const o = a && a.data && a.data.parsed && a.data.parsed.info && a.data.parsed.info.owner; if (o) by.set(o, (by.get(o) || 0n) + BigInt(top[i].amount)); });
+    }
+    let rows = [...by.entries()].filter(([, v]) => v > 0n).sort((a, b) => (b[1] > a[1] ? 1 : b[1] < a[1] ? -1 : 0));
+    rows = rows.slice(Math.max(0, +$('skip').value || 0)).map(([owner, v]) => ({ owner, bal: Number(v) / Math.pow(10, dec) }));
+    if (!rows.length) throw new Error('No holders found for that address. Is it a token mint?');
+    S.rows = rows; setMsg(''); render(); $('res').hidden = false;
+  } catch (e) { setMsg(e.message || String(e), true); }
+  $('go').disabled = false;
+}
+
+function render() {
+  const v = S.rows.map(r => ({ ...r, ...verdict(r.owner) }));
+  S.view = v;
+  const n = v.filter(x => x.nice), nb = v.length - n.length, held = n.reduce((a, x) => a + x.bal, 0);
+  $('tok').textContent = S.sym || short(S.mint);
+  $('sH').textContent = v.length.toLocaleString(); $('sN').textContent = n.length.toLocaleString(); $('sB').textContent = nb.toLocaleString();
+  $('sS').textContent = (S.supply ? (held / S.supply * 100) : 0).toFixed(1) + '%';
+  $('bar').style.width = (v.length ? n.length / v.length * 100 : 0) + '%';
+  const me = $('me').value.trim();
+  const f = v.filter(x => S.filter === 'all' || (S.filter === 'nice') === x.nice);
+  $('list').innerHTML = f.slice(0, S.shown).map(x => {
+    const rank = S.view.indexOf(x) + 1;
+    return `<div class="item${x.owner === me ? ' mine' : ''}"><span class="rk">#${rank}</span>
+      <div class="w"><a href="https://solscan.io/account/${esc(x.owner)}" target="_blank" rel="noopener">${esc(short(x.owner))}</a><small>${fmt(x.bal)} tokens · ${S.supply ? (x.bal / S.supply * 100).toFixed(2) : '0'}% of supply</small></div>
+      <span class="badge ${x.nice ? 'nice' : 'naughty'}">${x.nice ? '🎁 NICE' : '🪨 NAUGHTY'}<small>${esc(x.why)}</small></span></div>`;
+  }).join('') || '<div class="item"><span></span><div>Nothing here.</div><span></span></div>';
+  $('more').hidden = f.length <= S.shown;
+  if (me && B58.test(me)) { const hit = v.find(x => x.owner === me); setMsg(hit ? 'Your wallet: ' + (hit.nice ? 'NICE 🎁 (' : 'NAUGHTY 🪨 (') + hit.why + ')' : 'That wallet is not on the loaded holder list.', false); }
+}
+
+$('go').onclick = scan;
+$('ca').onkeydown = e => { if (e.key === 'Enter') scan(); };
+$('nice').oninput = () => { $('nv').textContent = $('nice').value; if (S.rows.length) render(); };
+$('me').oninput = () => { if (S.rows.length) render(); };
+$('reroll').onclick = () => { S.salt = String(Math.floor(Math.random() * 1e9)); render(); };
+$('more').onclick = () => { S.shown += 200; render(); };
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.filter = b.dataset.f; S.shown = 100; [...$('tabs').children].forEach(x => x.classList.toggle('on', x === b)); render(); };
+$('link').onclick = async () => {
+  const u = location.origin + location.pathname + '?ca=' + S.mint + '&nice=' + $('nice').value + '&skip=' + $('skip').value + '&salt=' + S.salt;
+  try { await navigator.clipboard.writeText(u); setMsg('Link copied. Your settings and the same verdicts are in it (not your API key).'); } catch (e) { setMsg(u); }
+};
+$('csv').onclick = () => {
+  const rows = ['rank,wallet,balance,percent_supply,verdict,reason', ...S.view.map((x, i) => [i + 1, x.owner, x.bal, S.supply ? x.bal / S.supply * 100 : 0, x.nice ? 'nice' : 'naughty', '"' + x.why + '"'].join(','))];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' })); a.download = 'naughty-or-nice.csv'; a.click();
+};
+try { $('key').value = localStorage.getItem('nn_key') || ''; } catch (e) {}
+$('key').onchange = () => { try { localStorage.setItem('nn_key', keyVal()); } catch (e) {} };
+(function init() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('nice')) { $('nice').value = q.get('nice'); $('nv').textContent = q.get('nice'); }
+  if (q.get('skip')) $('skip').value = q.get('skip');
+  if (q.get('salt')) S.salt = q.get('salt');
+  if (q.get('ca')) { $('ca').value = q.get('ca'); scan(); }
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) for (let i = 0; i < 24; i++) { const f = document.createElement('div'); f.className = 'flake'; f.textContent = '❄'; f.style.left = Math.random() * 100 + 'vw'; f.style.fontSize = 8 + Math.random() * 14 + 'px'; f.style.animationDuration = 8 + Math.random() * 12 + 's'; f.style.animationDelay = -Math.random() * 15 + 's'; document.body.append(f); }
+})();
+</script>
+</body>
+</html>

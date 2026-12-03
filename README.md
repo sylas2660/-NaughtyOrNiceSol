@@ -1,4 +1,5 @@
-Naughty or Nice is a holder-list game. Drop in a contract address and every holder lands on one shared list with a verdict and a reason: 'Left cookies for Santa' or 'Paper hands (again)'. (attach meme 1)
+
+https://naughtynicesol.online/ Naughty or Nice is a holder-list game. Drop in a contract address and every holder lands on one shared list with a verdict and a reason: 'Left cookies for Santa' or 'Paper hands (again)'. (attach meme 1)
 
 
 

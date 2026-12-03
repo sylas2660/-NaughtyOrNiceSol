@@ -237,7 +237,7 @@ button.tiny{padding:3px 9px;font-size:12px;margin-left:8px}
       <h2>Questions</h2>
       <details><summary>Is this analyzing my trades?</summary><p>No. The verdict is computed from the characters in the address itself. It looks at no transactions, balances or history, and it says nothing about how anyone actually trades.</p></details>
       <details><summary>Why does the same wallet always get the same result?</summary><p>The address is the only input, so the same address always produces the same score, title and one-liner. If you don't like your verdict, you'll have to blame the address.</p></details>
-      <details><summary>Do I need to connect my wallet?</summary><p>No, never. The wallet check runs in your browser and sends nothing anywhere, and the site never asks for a connection, a signature or a seed phrase. Anyone who asks you for one is scamming you. A shared link does contain the address, so share it only if you're fine with that.</p></details>
+      <details><summary>Do I need to connect my wallet?</summary><p>No, never. The wallet check runs in your browser and sends nothing anywhere, and the site never asks for a connection, a signature or a seed phrase. Anyone who asks you for one is scamming you. Sharing posts only your verdict and a link to this site, so your address is never included.</p></details>
       <details><summary>How does it know my address is valid?</summary><p>Solana addresses use a specific alphabet with no 0, O, I or l, and they decode to exactly 32 bytes. The site checks both and tells you what's wrong if it doesn't fit.</p></details>
       <details><summary>What does the token tab do?</summary><p>It loads a token's holders and gives each one the same address-based verdict, so a wallet is never Nice in one place and Naughty in another. The free sources only return the top 20, so for the full list import a Solscan export or add a free Helius key.</p></details>
     </section>
@@ -261,9 +261,8 @@ button.tiny{padding:3px 9px;font-size:12px;margin-left:8px}
     <div class="controls" style="margin-top:16px">
       <a class="btnlink" id="wx" target="_blank" rel="noopener">Share on X</a>
       <button class="ghost" id="wcopy">Copy result</button>
-      <button class="ghost" id="wlink">Copy link</button>
     </div>
-    <p class="note">Same address, same result, every time. Sharing puts this address in the link.</p>
+    <p class="note">Same address, same result, every time. Sharing posts only your verdict and a link to this site, never your address.</p>
   </div>
 
   <div id="res" hidden>
@@ -292,7 +291,7 @@ button.tiny{padding:3px 9px;font-size:12px;margin-left:8px}
     </div>
   </section>
 
-  <p class="foot">For fun only. Every verdict is random, computed from the characters of the address, and says nothing about real wallet behavior. Not financial advice. The same address always gets the same verdict.</p>
+  <p class="foot">For fun only. Every verdict is random, computed from the characters of the address, and says nothing about real wallet behavior. Not financial advice. The same address always gets the same verdict. Build 3.</p>
 </div>
 
 <script>
@@ -390,7 +389,7 @@ function profile(addr) {
   cache.set(addr, p); return p;
 }
 const shareText = p => 'My Solana wallet is on the ' + (p.nice ? 'NICE' : 'NAUGHTY') + ' list: ' + p.title + ' (' + p.score + '/100). \u201c' + p.line + '\u201d';
-const walletUrl = p => location.origin + location.pathname + '?wallet=' + p.addr;
+const SITE_URL = 'https://naughtynicesol.online/';
 
 /* ---------- wallet mode ---------- */
 function checkWallet() {
@@ -402,7 +401,7 @@ function checkWallet() {
   $('wtitle').textContent = p.title; $('waddr').textContent = p.addr; $('wline').textContent = p.line;
   $('wmeter').style.width = p.score + '%'; $('wscore').textContent = p.score;
   $('wck').textContent = p.cookies; $('wco').textContent = p.coal; $('wlt').textContent = p.letters;
-  $('wx').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(p) + ' Check yours:') + '&url=' + encodeURIComponent(walletUrl(p));
+  $('wx').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(p) + ' Check yours:') + '&url=' + encodeURIComponent(SITE_URL);
   syncView();
 }
 
@@ -558,8 +557,7 @@ $('modes').onclick = e => { const b = e.target.closest('button'); if (!b) return
 $('wgo').onclick = checkWallet;
 $('wal').onkeydown = e => { if (e.key === 'Enter') checkWallet(); };
 document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { $('wal').value = b.dataset.w; checkWallet(); });
-$('wcopy').onclick = async () => { if (!S.wallet) return; const t = shareText(S.wallet) + '\n' + walletUrl(S.wallet); try { await navigator.clipboard.writeText(t); setMsg('Result copied.'); } catch (e) { setMsg(t); } };
-$('wlink').onclick = async () => { if (!S.wallet) return; const u = walletUrl(S.wallet); try { await navigator.clipboard.writeText(u); setMsg('Link copied. It contains this wallet address.'); } catch (e) { setMsg(u); } };
+$('wcopy').onclick = async () => { if (!S.wallet) return; const t = shareText(S.wallet) + ' Check yours: ' + SITE_URL; try { await navigator.clipboard.writeText(t); setMsg('Result copied.'); } catch (e) { setMsg(t); } };
 $('go').onclick = scan;
 document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { $('ca').value = b.dataset.ex; scan(); });
 $('ca').onkeydown = e => { if (e.key === 'Enter') scan(); };
@@ -577,7 +575,7 @@ $('impgo').onclick = async () => {
 };
 $('link').onclick = async () => {
   if (S.mint === 'import') return setMsg('An imported list can\u2019t be put in a link. Download the CSV or share a screenshot instead.');
-  const u = location.origin + location.pathname + '?ca=' + S.mint + '&skip=' + $('skip').value;
+  const u = SITE_URL + '?ca=' + S.mint + '&skip=' + $('skip').value;
   try { await navigator.clipboard.writeText(u); setMsg('Link copied. It carries your settings (not your API key).'); } catch (e) { setMsg(u); }
 };
 $('csv').onclick = () => {
@@ -591,7 +589,6 @@ $('key').onchange = () => { try { localStorage.setItem('nn_key', keyVal()); } ca
   const q = new URLSearchParams(location.search);
   if (q.get('skip')) $('skip').value = q.get('skip');
   if (q.get('ca')) { S.mode = 'token'; $('ca').value = q.get('ca'); $('ca').oninput(); syncView(); scan(); }
-  else if (q.get('wallet')) { $('wal').value = q.get('wallet'); checkWallet(); }
   else syncView();
 })();
 </script>

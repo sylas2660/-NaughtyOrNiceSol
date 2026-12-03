@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naughty or Nice: Holder List</title>
-<meta name="description" content="Paste a Solana token address and every holder gets sorted onto Santa's list, Nice or Naughty. Random, free, for fun.">
-<meta property="og:title" content="Naughty or Nice: Holder List">
-<meta property="og:description" content="Paste a Solana token address. Find out which list you're on.">
+<title>Naughty or Nice: Solana Wallet Checker</title>
+<meta name="description" content="Paste a Solana wallet address and find out if you're on Santa's naughty or nice list. Same wallet, same verdict, every time.">
+<meta property="og:title" content="Naughty or Nice: Solana Wallet Checker">
+<meta property="og:description" content="Paste a Solana wallet. Find out which list you're on.">
 <meta name="theme-color" content="#E7ECE3">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%20%20%3Cdefs%3E%20%20%20%20%3CclipPath%20id%3D%22c%22%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22302%22%20r%3D%22196%22/%3E%3C/clipPath%3E%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233ddc84%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231c9c5a%22/%3E%3C/linearGradient%3E%20%20%20%20%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff6b6b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c92a3a%22/%3E%3C/linearGradient%3E%20%20%3C/defs%3E%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22302%22%20r%3D%22204%22%20fill%3D%22%230b1220%22/%3E%20%20%3Cg%20clip-path%3D%22url%28%23c%29%22%3E%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url%28%23g%29%22/%3E%20%20%20%20%3Cpolygon%20points%3D%22340%2C60%20600%2C60%20600%2C600%20153%2C600%22%20fill%3D%22url%28%23r%29%22/%3E%20%20%20%20%3Cline%20x1%3D%22340%22%20y1%3D%2260%22%20x2%3D%22153%22%20y2%3D%22600%22%20stroke%3D%22%230b1220%22%20stroke-width%3D%228%22/%3E%20%20%3C/g%3E%20%20%3Cg%20transform%3D%22rotate%28-4%20256%20320%29%22%3E%20%20%20%20%3Crect%20x%3D%22152%22%20y%3D%22212%22%20width%3D%22208%22%20height%3D%22196%22%20rx%3D%2218%22%20fill%3D%22%23fff4dc%22%20stroke%3D%22%230b1220%22%20stroke-width%3D%228%22/%3E%20%20%20%20%3Ctext%20x%3D%22256%22%20y%3D%22250%22%20text-anchor%3D%22middle%22%20font-family%3D%22DejaVu%20Sans%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2222%22%20fill%3D%22%230b1220%22%20letter-spacing%3D%223%22%3ETHE%20LIST%3C/text%3E%20%20%20%20%3Cline%20x1%3D%22176%22%20y1%3D%22264%22%20x2%3D%22336%22%20y2%3D%22264%22%20stroke%3D%22%230b1220%22%20stroke-width%3D%223%22%20opacity%3D%22.35%22/%3E%20%20%20%20%3Cpath%20d%3D%22M176%20305%20l16%2018%20l30%20-38%22%20fill%3D%22none%22%20stroke%3D%22%231c9c5a%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%20%20%20%20%3Crect%20x%3D%22240%22%20y%3D%22298%22%20width%3D%2298%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%230b1220%22%20opacity%3D%22.25%22/%3E%20%20%20%20%3Cpath%20d%3D%22M180%20352%20l34%2034%20M214%20352%20l-34%2034%22%20fill%3D%22none%22%20stroke%3D%22%23c92a3a%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22/%3E%20%20%20%20%3Crect%20x%3D%22240%22%20y%3D%22364%22%20width%3D%2278%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%230b1220%22%20opacity%3D%22.25%22/%3E%20%20%3C/g%3E%20%20%3C%21--%20santa%20hat%20--%3E%20%20%3Cpath%20d%3D%22M168%20128%20C176%2044%20262%2010%20336%2038%20C374%2052%20392%2092%20366%20122%20Z%22%20fill%3D%22%23d62839%22%20stroke%3D%22%230b1220%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%20%20%3Crect%20x%3D%22150%22%20y%3D%22104%22%20width%3D%22232%22%20height%3D%2248%22%20rx%3D%2224%22%20fill%3D%22%23fff%22%20stroke%3D%22%230b1220%22%20stroke-width%3D%228%22/%3E%20%20%3Ccircle%20cx%3D%22378%22%20cy%3D%2278%22%20r%3D%2227%22%20fill%3D%22%23fff%22%20stroke%3D%22%230b1220%22%20stroke-width%3D%228%22/%3E%3C/svg%3E">
@@ -49,6 +49,11 @@ details.settings summary{cursor:pointer;font-weight:600}
 .set label{display:flex;flex-direction:column;gap:5px}
 .set input[type=range]{accent-color:var(--pine)}
 #msg{min-height:1.4em;margin-top:12px;color:var(--soft)}#msg.err{color:var(--stamp);font-weight:600}
+
+
+textarea{display:block;width:100%;margin:10px 0;background:#fff;border:1px solid var(--ink);border-radius:2px;padding:10px 12px;font:400 14px var(--type);color:var(--ink);resize:vertical}
+input[type=file]{display:block;margin-top:10px;font:400 14px var(--sans)}
+#diagtxt{white-space:pre-wrap;font:400 13px var(--type);color:var(--soft);margin:8px 0 0}
 
 /* sections */
 section{margin-top:44px;padding-top:22px;border-top:1px solid var(--rule)}
@@ -102,6 +107,31 @@ dl.use dt{font-weight:700}dl.use dd{margin:0;color:var(--soft)}
   .item{grid-template-columns:30px 1fr auto}.w .why{display:block;margin:0}
   dl.use{grid-template-columns:1fr}.logo{width:60px;height:60px}
 }
+
+.modes{display:flex;gap:22px;margin-bottom:18px;border-bottom:1px solid var(--rule)}
+.modes button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 0;margin-bottom:-1px;color:var(--soft);font:600 16px var(--sans)}
+.modes button:hover{background:none;color:var(--ink)}
+.modes button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.btnlink{display:inline-block;background:var(--pine);color:#fff;border:1px solid var(--pine);border-radius:2px;padding:9px 14px;font:600 14px var(--sans);text-decoration:none}
+.btnlink:hover{background:#17483a}
+.slipbody{padding:22px 6px 18px}
+.slip-top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.badge.big{font-size:26px;padding:12px 20px;border-width:3px;transform:rotate(-4deg)}
+.slip .title{font:800 26px/1.1 var(--sans);font-stretch:112%}
+.slip .addr{font:400 13px var(--type);color:var(--soft);margin-top:4px;word-break:break-all}
+.slip .line{font:600 21px/1.35 var(--sans);margin:20px 0 16px;max-width:30em}
+.meter{position:relative;height:10px;background:var(--stamp)}
+.meter i{display:block;height:100%;background:var(--pine)}
+.meter::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.meterlabel{margin:8px 0 14px;font-size:14px;color:var(--soft)}
+dl.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin:0;font-family:var(--type)}
+dl.stats div{border-top:1px solid var(--rule);padding-top:6px}
+dl.stats dt{font-size:12px;color:var(--soft)}dl.stats dd{margin:0;font-size:20px;font-weight:700}
+#wres .note{margin-top:14px}
+#examples{margin-top:44px;padding-top:22px;border-top:1px solid var(--rule)}
+.exname{font-family:var(--sans);font-weight:800;font-size:16px}
+.exline{font:600 15px/1.35 var(--sans);margin:4px 0 6px;color:var(--ink)}
+button.tiny{padding:3px 9px;font-size:12px;margin-left:8px}
 </style>
 </head>
 <body>
@@ -132,86 +162,117 @@ dl.use dt{font-weight:700}dl.use dd{margin:0;color:var(--soft)}
   <path d="M168 128 C176 44 262 10 336 38 C374 52 392 92 366 122 Z" fill="#d62839" stroke="#0b1220" stroke-width="8" stroke-linejoin="round"/>
   <rect x="150" y="104" width="232" height="48" rx="24" fill="#fff" stroke="#0b1220" stroke-width="8"/>
   <circle cx="378" cy="78" r="27" fill="#fff" stroke="#0b1220" stroke-width="8"/>
-</svg>
-<h1>Naughty or Nice</h1></div>
-    <p class="lede" id="tag">Paste a Solana token address. Every holder gets sorted onto Santa's list.</p>
+</svg><h1>Naughty or Nice</h1></div>
+    <p class="lede">Paste a Solana wallet address. Santa checks the list and tells you which side you're on.</p>
   </header>
 
   <div class="scan">
-    <label class="big" for="ca">Token address</label>
-    <div class="field">
-      <input type="text" id="ca" placeholder="Paste a token contract address" autocomplete="off" spellcheck="false">
-      <button id="go">Scan holders</button>
-    </div>
-    <div class="demo">No token handy? Try a demo:
-      <button class="ghost" data-ex="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button><button class="ghost" data-ex="So11111111111111111111111111111111111111112">Wrapped SOL</button>
-    </div>
-    <details class="settings">
-      <summary>Settings</summary>
-      <div class="set">
-        <label>Helius API key (optional, loads every holder instead of the top 20; free at helius.dev)
-          <input type="password" id="key" autocomplete="off"></label>
-        <label>Share of holders marked Nice: <b id="nv">50</b>%
-          <input type="range" id="nice" min="5" max="95" value="50"></label>
-        <label>Skip the top wallets (usually the pool or bonding curve)
-          <input type="number" id="skip" min="0" max="20" value="1"></label>
-        <label>Most holders to load
-          <input type="number" id="max" min="1000" max="20000" step="1000" value="5000"></label>
+    <div class="modes" id="modes"><button data-m="wallet" class="on">Check a wallet</button><button data-m="token">Scan a token's holders</button></div>
+
+    <div id="pane-wallet">
+      <label class="big" for="wal">Solana wallet address</label>
+      <div class="field">
+        <input type="text" id="wal" placeholder="Paste a wallet address" autocomplete="off" spellcheck="false">
+        <button id="wgo">Check wallet</button>
       </div>
-    </details>
+      <div class="demo">No wallet handy? Try an example:
+        <button class="ghost" data-w="33MKAiMzTpztXMFBdTWRf7mqBTAr5PfKTbP1Lqw9UfbH">Example one</button><button class="ghost" data-w="2uRha4rA8zh42nt8NykaqvUgrS3dYHwu3feRWk4xdzQY">Example two</button><button class="ghost" data-w="11111111111111111111111111111111">System Program</button>
+      </div>
+    </div>
+
+    <div id="pane-token" hidden>
+      <label class="big" for="ca">Token address</label>
+      <div class="field">
+        <input type="text" id="ca" placeholder="Paste a token contract address" autocomplete="off" spellcheck="false">
+        <button id="go">Scan holders</button>
+      </div>
+      <div class="demo">No token handy? Try a demo:
+        <button class="ghost" data-ex="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button><button class="ghost" data-ex="So11111111111111111111111111111111111111112">Wrapped SOL</button>
+      </div>
+      <details class="settings">
+        <summary>Settings</summary>
+        <div class="set">
+          <label>Helius API key (optional, loads every holder instead of the top 20; free at helius.dev)
+            <input type="password" id="key" autocomplete="off"></label>
+          <label>Skip the top wallets (usually the pool or bonding curve)
+            <input type="number" id="skip" min="0" max="20" value="1"></label>
+          <label>Most holders to load
+            <input type="number" id="max" min="1000" max="20000" step="1000" value="5000"></label>
+        </div>
+      </details>
+      <details class="settings" id="imp">
+        <summary>No API? Import a holder list from Solscan</summary>
+        <p class="note">If loading fails: <a id="solscan" href="https://solscan.io/" target="_blank" rel="noopener">open the token on Solscan</a>, go to the Holders tab, use Export CSV, then upload or paste the file here. The largest number on each line is used as the amount.</p>
+        <input type="file" id="file" accept=".csv,.txt" aria-label="Upload a holder CSV">
+        <textarea id="imptxt" rows="5" placeholder="Or paste the holder list here (one wallet per line, amounts optional)" spellcheck="false"></textarea>
+        <button class="ghost" id="impgo">Use this list</button>
+      </details>
+    </div>
+
     <div id="msg" role="status"></div>
+    <details id="diag" class="settings" hidden><summary>Technical details</summary><pre id="diagtxt"></pre></details>
   </div>
 
   <div id="intro">
     <section>
       <h2>How it works</h2>
       <ol class="steps">
-        <li><div><b>Paste a token address</b><span>It's the long code on the token's page, also called the contract address or CA.</span></div></li>
-        <li><div><b>Read the list</b><span>Every holder is marked Nice or Naughty with a reason. The same wallet gets the same verdict every time.</span></div></li>
-        <li><div><b>Look yourself up and share</b><span>Paste your own wallet to find your row, then copy a link or download the CSV.</span></div></li>
+        <li><div><b>Paste a wallet address</b><span>Any Solana address works: yours, a friend's, or one you follow. The check never asks you to connect a wallet.</span></div></li>
+        <li><div><b>Get your verdict</b><span>Nice or Naughty, a score out of 100, a title, and a one-liner from Santa.</span></div></li>
+        <li><div><b>Share it</b><span>Post your result or send the link. The same address always gets the same answer.</span></div></li>
       </ol>
-    </section>
-
-    <section>
-      <h2>What the list looks like</h2>
-      <div class="sheet">
-        <div class="sheet-head">Holder register: $EXAMPLE</div>
-        <div class="list">
-          <div class="item"><span class="rk">2</span><div class="w"><a>7xKq…9fPz</a><span class="why">Paper hands</span><small>12.40M tokens, 1.24% of supply</small></div><span class="badge naughty">Naughty</span></div>
-          <div class="item"><span class="rk">3</span><div class="w"><a>Bq3m…c2Vd</a><span class="why">Left cookies for Santa</span><small>9.80M tokens, 0.98% of supply</small></div><span class="badge nice">Nice</span></div>
-          <div class="item"><span class="rk">4</span><div class="w"><a>Hm8R…2LtQ</a><span class="why">Held through the snowstorm</span><small>7.10M tokens, 0.71% of supply</small></div><span class="badge nice">Nice</span></div>
-        </div>
-      </div>
-      <p class="note">Example data. Your real list appears after you scan.</p>
     </section>
 
     <section>
       <h2>What people use it for</h2>
       <dl class="use">
-        <dt>Check your wallet</dt><dd>Scan your coin, paste your address, and see which side you landed on.</dd>
-        <dt>Compare coins</dt><dd>It works for any Solana token, so run a few and compare the lists.</dd>
-        <dt>Group chat game</dt><dd>Share the link and let everyone argue about their reasons.</dd>
-        <dt>Your own event</dt><dd>Download the CSV to run a holiday game for your community.</dd>
+        <dt>Check your wallet</dt><dd>Find out which list you're on, then post the result.</dd>
+        <dt>Check a friend</dt><dd>Wallet addresses are public, so paste a friend's and settle the argument.</dd>
+        <dt>Scan a token</dt><dd>Use the second tab to sort every holder of a token onto the list.</dd>
+        <dt>Group chat game</dt><dd>Everyone drops a wallet and compares scores and titles.</dd>
       </dl>
     </section>
 
     <section class="faq">
       <h2>Questions</h2>
-      <details><summary>Is this real analysis of my wallet?</summary><p>No. Each verdict is random: a hash of the wallet, the token and a salt. It says nothing about how anyone actually trades.</p></details>
-      <details><summary>Do I need to connect my wallet?</summary><p>No, never. The site only reads public holder data. It never asks for a connection, a signature or a seed phrase, so anyone who asks you for one is scamming you.</p></details>
-      <details><summary>Why does it only show 20 holders?</summary><p>Without an API key the free public network returns just the top 20. Add a free Helius key in Settings to load thousands.</p></details>
-      <details><summary>Why is the biggest wallet missing?</summary><p>The top holder is usually the liquidity pool or bonding curve, not a person, so it's skipped by default. Change "Skip the top wallets" in Settings.</p></details>
-      <details><summary>Can I re-roll my verdict?</summary><p>Yes. "Re-roll list" reshuffles everyone. Share links keep their salt, so a shared list always shows the same verdicts.</p></details>
+      <details><summary>Is this analyzing my trades?</summary><p>No. The verdict is computed from the characters in the address itself. It looks at no transactions, balances or history, and it says nothing about how anyone actually trades.</p></details>
+      <details><summary>Why does the same wallet always get the same result?</summary><p>The address is the only input, so the same address always produces the same score, title and one-liner. If you don't like your verdict, you'll have to blame the address.</p></details>
+      <details><summary>Do I need to connect my wallet?</summary><p>No, never. The wallet check runs in your browser and sends nothing anywhere, and the site never asks for a connection, a signature or a seed phrase. Anyone who asks you for one is scamming you. A shared link does contain the address, so share it only if you're fine with that.</p></details>
+      <details><summary>How does it know my address is valid?</summary><p>Solana addresses use a specific alphabet with no 0, O, I or l, and they decode to exactly 32 bytes. The site checks both and tells you what's wrong if it doesn't fit.</p></details>
+      <details><summary>What does the token tab do?</summary><p>It loads a token's holders and gives each one the same address-based verdict, so a wallet is never Nice in one place and Naughty in another. The free sources only return the top 20, so for the full list import a Solscan export or add a free Helius key.</p></details>
     </section>
   </div>
 
+  <div id="wres" hidden>
+    <div class="sheet slip">
+      <div class="sheet-head" id="wshead"></div>
+      <div class="slipbody">
+        <div class="slip-top"><span class="badge big" id="wbadge"></span><div><div class="title" id="wtitle"></div><div class="addr" id="waddr"></div></div></div>
+        <p class="line" id="wline"></p>
+        <div class="meter"><i id="wmeter"></i></div>
+        <p class="meterlabel">Nice score <b id="wscore"></b> out of 100 (50 and up is Nice)</p>
+        <dl class="stats">
+          <div><dt>Dips bought</dt><dd id="wck"></dd></div>
+          <div><dt>Sells regretted</dt><dd id="wco"></dd></div>
+          <div><dt>Chart checks today</dt><dd id="wlt"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="controls" style="margin-top:16px">
+      <a class="btnlink" id="wx" target="_blank" rel="noopener">Share on X</a>
+      <button class="ghost" id="wcopy">Copy result</button>
+      <button class="ghost" id="wlink">Copy link</button>
+    </div>
+    <p class="note">Same address, same result, every time. Sharing puts this address in the link.</p>
+  </div>
+
   <div id="res" hidden>
-    <p id="sum"><b id="sH">0</b> holders: <b id="sN">0</b> nice, <b id="sB">0</b> naughty. The nice list holds <b id="sS">0%</b> of the supply.</p>
+    <p class="note" id="srcnote"></p>
+    <p id="sum"><b id="sH">0</b> holders: <b id="sN">0</b> nice, <b id="sB">0</b> naughty.<span id="supwrap"> The nice list holds <b id="sS">0%</b> of the supply.</span></p>
     <div class="split"><i id="bar"></i></div>
     <div class="controls">
       <div class="tabs" id="tabs"><button data-f="all" class="on">All</button><button data-f="nice">Nice</button><button data-f="naughty">Naughty</button></div>
       <input type="text" id="me" placeholder="Find your wallet address" aria-label="Find your wallet address" autocomplete="off" spellcheck="false">
-      <button class="ghost" id="reroll">Re-roll list</button>
       <button class="ghost" id="link">Copy link</button>
       <button class="ghost" id="csv">Download CSV</button>
     </div>
@@ -222,18 +283,51 @@ dl.use dt{font-weight:700}dl.use dd{margin:0;color:var(--soft)}
     <button class="ghost" id="more" hidden>Show more</button>
   </div>
 
-  <p class="foot">For fun only. Every verdict is random, a hash of the wallet, token and a salt, and says nothing about real wallet behavior. Not financial advice. The same wallet always gets the same verdict until the list is re-rolled.</p>
+  <section id="examples">
+    <h2>See how it works</h2>
+    <p class="note" style="margin:-6px 0 14px">Fictional traders, real results. Each address below went through the same checker you use above. Tap one to run it yourself.</p>
+    <div class="sheet">
+      <div class="sheet-head">Example entries: pretend traders</div>
+      <div class="list" id="exlist"></div>
+    </div>
+  </section>
+
+  <p class="foot">For fun only. Every verdict is random, computed from the characters of the address, and says nothing about real wallet behavior. Not financial advice. The same address always gets the same verdict.</p>
 </div>
 
 <script>
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
-const NICE = ['Left cookies for Santa','Diamond hands','Never sold the dip','Wrapped gifts early','Shared the alpha','Helped a newbie','Held through the snowstorm','Sent a thank-you card','Bought and forgot'];
-const NAUGHTY = ['Put coal in a stocking','Paper hands','Sold before the pump','Ate the cookies and the milk','Re-gifted the bag','Peeked at the presents','Sold the top, bought the bottom','Ignored the chimney rules','Tangled the lights'];
+const ALPH = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const $ = id => document.getElementById(id);
-const S = { rows: [], mint: '', sym: '', salt: '0', filter: 'all', shown: 100, supply: 0 };
+const S = { mode: 'wallet', rows: [], mint: '', sym: '', filter: 'all', shown: 100, supply: 0, view: [], wallet: null };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const short = a => a.slice(0, 4) + '…' + a.slice(-4);
 const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n.toFixed(2);
+const keyVal = () => $('key').value.trim();
+const setMsg = (t, err) => { $('msg').textContent = t; $('msg').className = err ? 'err' : ''; };
+
+/* ---------- address validation ---------- */
+function b58decode(s) {
+  let n = 0n;
+  for (const c of s) { const i = ALPH.indexOf(c); if (i < 0) return null; n = n * 58n + BigInt(i); }
+  const bytes = [];
+  while (n > 0n) { bytes.push(Number(n & 255n)); n >>= 8n; }
+  for (const c of s) { if (c === '1') bytes.push(0); else break; }
+  return Uint8Array.from(bytes.reverse());
+}
+function checkAddr(raw) {
+  const s = (raw || '').trim();
+  if (!s) return { ok: false, why: 'Paste a Solana address first.' };
+  if (/^0x[0-9a-fA-F]{40}$/.test(s)) return { ok: false, why: 'That is an Ethereum-style address. This site checks Solana addresses.' };
+  const bad = [...new Set(s.split('').filter(c => !ALPH.includes(c)))];
+  if (bad.length) return { ok: false, why: 'Not a valid Solana address: it contains ' + bad.map(c => '"' + c + '"').join(', ') + ', which Solana addresses never use.' };
+  if (s.length < 32 || s.length > 44) return { ok: false, why: 'Not a valid Solana address: it has ' + s.length + ' characters, and Solana addresses have 32 to 44.' };
+  const b = b58decode(s);
+  if (!b || b.length !== 32) return { ok: false, why: 'Not a valid Solana address: it decodes to ' + (b ? b.length : 0) + ' bytes instead of 32. Check for a typo.' };
+  return { ok: true, addr: s };
+}
+
+/* ---------- the verdict (deterministic, from the address only) ---------- */
 function h53(str, seed = 0) {
   let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
   for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
@@ -241,97 +335,264 @@ function h53(str, seed = 0) {
   h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
   return 4294967296 * (2097151 & h2) + (h1 >>> 0);
 }
-function verdict(owner) {
-  const r = (h53(S.mint + '|' + owner + '|' + S.salt) % 10000) / 10000, nice = r < (+$('nice').value) / 100;
-  const list = nice ? NICE : NAUGHTY;
-  return { nice, why: list[h53(owner + S.salt + 'why') % list.length] };
+const TIERS = [
+  { max: 14, name: 'Coal Baron', titles: ['Chief Coal Officer', 'Exit Liquidity Officer', 'Bottom Seller'], lines: [
+    'Sold the bottom, bought the top, and called it a strategy.',
+    'You paper-handed the reindeer before the sleigh left the ground.',
+    'Santa\u2019s ledger just says "exit liquidity" next to your name.',
+    'You sold early, bought back higher, and told everyone it was the plan.',
+    'Santa has put your wallet on read. The elves put it on mute.',
+    'You did not make the naughty list. You are the exit liquidity.'] },
+  { max: 34, name: 'Repeat Offender', titles: ['Paper Hands Professional', 'Early Exit Enthusiast', 'Cookie Bandit'], lines: [
+    'Paper hands detected. You sold the dip before the dip finished dipping.',
+    'You sold early and the reindeer pumped the next day. Santa saw.',
+    'Four lumps of coal and a note: "diamond hands are a lifestyle, not a mood."',
+    'You put a stop-loss on the sleigh. Santa is not impressed.',
+    'The elves are taking bets on how fast you\u2019ll sell this one.',
+    'Santa\u2019s list says "sold early, regretted it, did it again."'] },
+  { max: 49, name: 'Mostly Naughty', titles: ['Dip Buyer (Maybe)', 'Almost Held to Christmas', 'Average Down Artist'], lines: [
+    'A close call. You held for a whole week before folding.',
+    'You bought the reindeer dip, but you also bought the one before it.',
+    'Naughty, but you read half the whitepaper, so that\u2019s something.',
+    'You almost held to Christmas. "Almost" is doing a lot of work there.',
+    'You averaged down on the sleigh. Santa respects the commitment, not the math.',
+    'One cookie away from the nice list, and you sold the cookie.'] },
+  { max: 64, name: 'Mostly Nice', titles: ['Reindeer Dip Buyer', 'Cookie Inspector', 'Chart Checker'], lines: [
+    'You bought the reindeer dip, but only after checking with three group chats.',
+    'You held a while, sold a little, then felt bad. Santa allows it.',
+    'Nice, with an asterisk about the time you sold at breakeven.',
+    'You squeaked onto the nice list. Santa suspects a clerical error.',
+    'You held through the red candles and only checked the chart nineteen times.',
+    'Bottom third of the nice list. Still on the paperwork.'] },
+  { max: 84, name: 'Good Egg', titles: ['Snowstorm HODLer', 'DCA Elf', 'Hot Cocoa Host'], lines: [
+    'You bought the reindeer dip and held it past the sleigh bells. Respect.',
+    'You held through the snowstorm and didn\u2019t tweet about it once.',
+    'Cookies out, milk out, bags held. Overachiever.',
+    'You DCA\u2019d into December like a calm, well-adjusted elf.',
+    'Santa smiled at your wallet. The elves are slightly jealous.',
+    'You shared the alpha and kept your bags. Rare combination.'] },
+  { max: 100, name: 'Santa\u2019s Favorite', titles: ['Held to Christmas', 'Diamond Hands Elf', 'Santa\u2019s Favorite'], lines: [
+    'Held to Christmas. Santa keeps your address on his fridge.',
+    'Diamond hands, gold stocking, and a note that says "never change."',
+    'You bought the reindeer dip, held the reindeer dip, and stayed humble.',
+    'The elves held a meeting about how to be more like your wallet.',
+    'Top of the nice list. Even the lead reindeer asked for your autograph.',
+    'You held to Christmas and never checked the price. Legendary.'] }
+];
+const cache = new Map();
+function profile(addr) {
+  if (cache.has(addr)) return cache.get(addr);
+  const pick = (tag, n) => h53('nn1|' + addr + '|' + tag) % n;
+  const score = pick('score', 101), tier = TIERS.find(t => score <= t.max);
+  const p = { addr, score, nice: score >= 50, tier: tier.name,
+    title: tier.titles[pick('title', tier.titles.length)], line: tier.lines[pick('line', tier.lines.length)],
+    cookies: Math.floor(score / 9) + pick('ck', 3), coal: Math.floor((100 - score) / 11) + (score < 85 ? pick('co', 2) : 0), letters: 3 + pick('lt', 97) };
+  cache.set(addr, p); return p;
 }
-const keyVal = () => $('key').value.trim();
-const rpcUrl = () => keyVal() ? 'https://mainnet.helius-rpc.com/?api-key=' + encodeURIComponent(keyVal()) : 'https://api.mainnet-beta.solana.com';
-async function rpc(method, params) {
-  const r = await fetch(rpcUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
-  if (r.status === 429 || r.status === 403) throw new Error('RPC rate-limited. Add a free Helius key in Settings.');
+const shareText = p => 'My Solana wallet is on the ' + (p.nice ? 'NICE' : 'NAUGHTY') + ' list: ' + p.title + ' (' + p.score + '/100). \u201c' + p.line + '\u201d';
+const walletUrl = p => location.origin + location.pathname + '?wallet=' + p.addr;
+
+/* ---------- wallet mode ---------- */
+function checkWallet() {
+  const chk = checkAddr($('wal').value);
+  if (!chk.ok) { S.wallet = null; syncView(); return setMsg(chk.why, true); }
+  const p = profile(chk.addr); S.wallet = p; setMsg('');
+  $('wshead').textContent = 'Naughty or Nice register: entry for ' + short(p.addr);
+  $('wbadge').textContent = p.nice ? 'Nice' : 'Naughty'; $('wbadge').className = 'badge big ' + (p.nice ? 'nice' : 'naughty');
+  $('wtitle').textContent = p.title; $('waddr').textContent = p.addr; $('wline').textContent = p.line;
+  $('wmeter').style.width = p.score + '%'; $('wscore').textContent = p.score;
+  $('wck').textContent = p.cookies; $('wco').textContent = p.coal; $('wlt').textContent = p.letters;
+  $('wx').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(p) + ' Check yours:') + '&url=' + encodeURIComponent(walletUrl(p));
+  syncView();
+}
+
+/* ---------- mode switching ---------- */
+function syncView() {
+  const w = S.mode === 'wallet';
+  $('pane-wallet').hidden = !w; $('pane-token').hidden = w;
+  $('wres').hidden = !(w && S.wallet); $('res').hidden = !(!w && S.rows.length);
+  $('intro').hidden = !$('wres').hidden || !$('res').hidden;
+  [...$('modes').children].forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
+}
+
+/* ---------- data sources (first one that answers wins) ---------- */
+async function fget(url, opts = {}) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
+  try { return await fetch(url, { ...opts, signal: c.signal }); } finally { clearTimeout(t); }
+}
+async function rpcAt(url, method, params) {
+  const r = await fget(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
   const j = await r.json();
   if (j.error) throw new Error(j.error.message || 'RPC error');
   return j.result;
 }
-const setMsg = (t, err) => { $('msg').textContent = t; $('msg').className = err ? 'err' : ''; };
+const rowsFrom = (by, dec) => [...by.entries()].filter(([, v]) => v > 0n).sort((a, b) => (b[1] > a[1] ? 1 : b[1] < a[1] ? -1 : 0)).map(([owner, v]) => ({ owner, bal: Number(v) / Math.pow(10, dec) }));
+async function srcHelius(mint) {
+  const url = 'https://mainnet.helius-rpc.com/?api-key=' + encodeURIComponent(keyVal());
+  const sup = (await rpcAt(url, 'getTokenSupply', [mint])).value, dec = sup.decimals;
+  const by = new Map(), max = Math.max(1000, +$('max').value || 5000);
+  for (let page = 1; by.size < max; page++) {
+    setMsg('Loading holders… ' + by.size.toLocaleString());
+    const res = await rpcAt(url, 'getTokenAccounts', { mint, page, limit: 1000 }), ta = res.token_accounts || [];
+    ta.forEach(t => by.set(t.owner, (by.get(t.owner) || 0n) + BigInt(t.amount)));
+    if (ta.length < 1000) break;
+  }
+  return { rows: rowsFrom(by, dec), supply: sup.uiAmount || Number(sup.amount) / Math.pow(10, dec), full: true };
+}
+async function srcRugcheck(mint) {
+  const r = await fget('https://api.rugcheck.xyz/v1/tokens/' + mint + '/report');
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json(), th = j.topHolders || [];
+  if (!th.length) throw new Error('no holders in report');
+  const dec = (j.token && j.token.decimals) != null ? j.token.decimals : 0;
+  const by = new Map();
+  th.forEach(h => { const o = h.owner || h.address, bal = h.uiAmount != null ? Number(h.uiAmount) : Number(h.amount) / Math.pow(10, h.decimals != null ? h.decimals : dec); if (o && bal > 0) by.set(o, (by.get(o) || 0) + bal); });
+  const rows = [...by.entries()].sort((a, b) => b[1] - a[1]).map(([owner, bal]) => ({ owner, bal }));
+  let supply = j.token && j.token.supply ? Number(j.token.supply) / Math.pow(10, dec) : 0;
+  if (!supply && th[0] && th[0].pct) supply = (th[0].uiAmount != null ? Number(th[0].uiAmount) : rows[0].bal) / (th[0].pct / 100);
+  return { rows, supply, full: false };
+}
+async function srcRpc(url, mint) {
+  const sup = (await rpcAt(url, 'getTokenSupply', [mint])).value, dec = sup.decimals;
+  const top = (await rpcAt(url, 'getTokenLargestAccounts', [mint])).value || [];
+  const accs = (await rpcAt(url, 'getMultipleAccounts', [top.map(t => t.address), { encoding: 'jsonParsed' }])).value || [];
+  const by = new Map();
+  accs.forEach((a, i) => { const o = a && a.data && a.data.parsed && a.data.parsed.info && a.data.parsed.info.owner; if (o) by.set(o, (by.get(o) || 0n) + BigInt(top[i].amount)); });
+  if (!by.size) throw new Error('no holders returned');
+  return { rows: rowsFrom(by, dec), supply: sup.uiAmount || Number(sup.amount) / Math.pow(10, dec), full: false };
+}
+
+/* ---------- import (Solscan CSV or pasted list) ---------- */
+function parseImport(text) {
+  const by = new Map(); let supply = 0;
+  for (const line of text.split(/\r?\n/)) {
+    const addrs = line.match(/[1-9A-HJ-NP-Za-km-z]{32,44}/g);
+    if (!addrs) continue;
+    const rest = line.replace(/[1-9A-HJ-NP-Za-km-z]{32,44}/g, ' ');
+    const pct = parseFloat(((rest.match(/([\d.,]+)\s*%/) || [])[1] || '').replace(/,/g, ''));
+    const nums = (rest.replace(/[\d.,]+\s*%/g, ' ').match(/\d[\d,]*\.?\d*/g) || []).map(n => parseFloat(n.replace(/,/g, ''))).filter(isFinite);
+    const qty = nums.length ? Math.max(...nums) : 0;
+    by.set(addrs[0], (by.get(addrs[0]) || 0) + qty);
+    if (!supply && qty && pct) supply = qty / (pct / 100);
+  }
+  const list = [...by.entries()].map(([owner, bal]) => ({ owner, bal }));
+  if (list.some(r => r.bal > 0)) list.sort((a, b) => b.bal - a.bal);
+  return { list, supply };
+}
+
+async function finish(list, supply, mint, note) {
+  const rows = list.slice(Math.max(0, +$('skip').value || 0));
+  if (!rows.length) throw new Error('No holders found for that address. Is it a token mint?');
+  S.mint = mint; S.supply = supply || 0; S.rows = rows; S.shown = 100;
+  $('srcnote').textContent = note || '';
+  setMsg(''); render(); syncView();
+}
 
 async function scan() {
   const mint = $('ca').value.trim();
-  if (!B58.test(mint)) return setMsg('That is not a valid Solana address (wrong length or illegal characters).', true);
-  $('go').disabled = true; $('res').hidden = true; S.mint = mint; S.rows = []; S.shown = 100;
-  try {
-    setMsg('Reading token…');
-    const sup = (await rpc('getTokenSupply', [mint])).value, dec = sup.decimals;
-    S.supply = sup.uiAmount || Number(sup.amount) / Math.pow(10, dec);
-    S.sym = ''; try { const d = await (await fetch('https://api.dexscreener.com/latest/dex/tokens/' + mint)).json(); const p = d.pairs && d.pairs[0]; if (p) S.sym = '$' + p.baseToken.symbol + ' (' + p.baseToken.name + ')'; } catch (e) {}
-    const by = new Map(), max = Math.max(1000, +$('max').value || 5000);
-    if (keyVal()) {
-      for (let page = 1; by.size < max; page++) {
-        setMsg('Loading holders… ' + by.size.toLocaleString());
-        const res = await rpc('getTokenAccounts', { mint, page, limit: 1000 }), ta = res.token_accounts || [];
-        ta.forEach(t => by.set(t.owner, (by.get(t.owner) || 0n) + BigInt(t.amount)));
-        if (ta.length < 1000) break;
-      }
-    } else {
-      setMsg('Loading top holders (no API key: top 20 only)…');
-      const top = (await rpc('getTokenLargestAccounts', [mint])).value || [];
-      const accs = (await rpc('getMultipleAccounts', [top.map(t => t.address), { encoding: 'jsonParsed' }])).value || [];
-      accs.forEach((a, i) => { const o = a && a.data && a.data.parsed && a.data.parsed.info && a.data.parsed.info.owner; if (o) by.set(o, (by.get(o) || 0n) + BigInt(top[i].amount)); });
-    }
-    let rows = [...by.entries()].filter(([, v]) => v > 0n).sort((a, b) => (b[1] > a[1] ? 1 : b[1] < a[1] ? -1 : 0));
-    rows = rows.slice(Math.max(0, +$('skip').value || 0)).map(([owner, v]) => ({ owner, bal: Number(v) / Math.pow(10, dec) }));
-    if (!rows.length) throw new Error('No holders found for that address. Is it a token mint?');
-    S.rows = rows; setMsg(''); render(); $('res').hidden = false; $('intro').hidden = true;
-  } catch (e) { setMsg(e.message || String(e), true); }
+  const chk = checkAddr(mint); if (!chk.ok) return setMsg(chk.why, true);
+  $('go').disabled = true; $('diag').hidden = true;
+  const tries = [];
+  if (keyVal()) tries.push(['Helius', () => srcHelius(mint)]);
+  tries.push(['RugCheck', () => srcRugcheck(mint)], ['PublicNode', () => srcRpc('https://solana-rpc.publicnode.com', mint)], ['Solana public RPC', () => srcRpc('https://api.mainnet-beta.solana.com', mint)]);
+  const errs = []; let data = null, used = '';
+  for (const [name, fn] of tries) {
+    setMsg('Loading holders from ' + name + '…');
+    try { data = await fn(); used = name; break; }
+    catch (e) { errs.push(name + ': ' + (e.name === 'AbortError' ? 'timed out' : (e.message || e))); }
+  }
+  if (!data) {
+    $('diagtxt').textContent = errs.join('\n'); $('diag').hidden = false; $('imp').open = true;
+    $('solscan').href = 'https://solscan.io/token/' + mint + '#holders';
+    setMsg('Could not load holders automatically. Browsers can\u2019t reach the free networks from this page. Open the token on Solscan, export its holder list, and import it below.', true);
+    $('go').disabled = false; return;
+  }
+  S.sym = '';
+  try { const d = await (await fget('https://api.dexscreener.com/latest/dex/tokens/' + mint)).json(); const p = d.pairs && d.pairs[0]; if (p) S.sym = '$' + p.baseToken.symbol + ' (' + p.baseToken.name + ')'; } catch (e) {}
+  try { await finish(data.rows, data.supply, mint, data.full ? '' : 'Showing the top ' + data.rows.length + ' holders from ' + used + '. Free sources only give the top 20. Import a Solscan export for the full list.'); }
+  catch (e) { setMsg(e.message || String(e), true); }
   $('go').disabled = false;
 }
 
 function render() {
-  const v = S.rows.map(r => ({ ...r, ...verdict(r.owner) }));
+  const v = S.rows.map(r => ({ ...r, ...profile(r.owner) }));
   S.view = v;
   const n = v.filter(x => x.nice), nb = v.length - n.length, held = n.reduce((a, x) => a + x.bal, 0);
-  $('tok').textContent = 'Holder register: ' + (S.sym || short(S.mint));
+  $('tok').textContent = 'Holder register: ' + (S.sym || (S.mint === 'import' ? 'imported list' : short(S.mint)));
   $('sH').textContent = v.length.toLocaleString(); $('sN').textContent = n.length.toLocaleString(); $('sB').textContent = nb.toLocaleString();
+  $('supwrap').hidden = !S.supply;
   $('sS').textContent = (S.supply ? (held / S.supply * 100) : 0).toFixed(1) + '%';
   $('bar').style.width = (v.length ? n.length / v.length * 100 : 0) + '%';
   const me = $('me').value.trim();
   const f = v.filter(x => S.filter === 'all' || (S.filter === 'nice') === x.nice);
   $('list').innerHTML = f.slice(0, S.shown).map(x => {
     const rank = S.view.indexOf(x) + 1;
+    const amt = x.bal ? fmt(x.bal) + ' tokens' + (S.supply ? ', ' + (x.bal / S.supply * 100).toFixed(2) + '% of supply' : '') : 'amount not provided';
     return `<div class="item${x.owner === me ? ' mine' : ''}"><span class="rk">${rank}</span>
-      <div class="w"><a href="https://solscan.io/account/${esc(x.owner)}" target="_blank" rel="noopener">${esc(short(x.owner))}</a><span class="why">${esc(x.why)}</span><small>${fmt(x.bal)} tokens, ${S.supply ? (x.bal / S.supply * 100).toFixed(2) : '0'}% of supply</small></div>
+      <div class="w"><a href="https://solscan.io/account/${esc(x.owner)}" target="_blank" rel="noopener">${esc(short(x.owner))}</a><span class="why">${esc(x.title)}, ${x.score}/100</span><small>${amt}</small></div>
       <span class="badge ${x.nice ? 'nice' : 'naughty'}">${x.nice ? 'Nice' : 'Naughty'}</span></div>`;
   }).join('') || '<div class="item"><span></span><div>Nothing here.</div><span></span></div>';
   $('more').hidden = f.length <= S.shown;
-  if (me && B58.test(me)) { const hit = v.find(x => x.owner === me); setMsg(hit ? 'Your wallet is ' + (hit.nice ? 'Nice' : 'Naughty') + ': ' + hit.why + '.' : 'That wallet is not on the loaded holder list.', false); }
+  if (me && B58.test(me)) { const hit = v.find(x => x.owner === me); setMsg(hit ? 'Your wallet is ' + (hit.nice ? 'Nice' : 'Naughty') + ': ' + hit.title + ', ' + hit.score + '/100.' : 'That wallet is not on the loaded holder list.', false); }
 }
 
+/* ---------- example entries (fictional traders, real algorithm) ---------- */
+const EXAMPLES = [{"name":"Paper Hands Pete","addr":"CpzZ5NuVq8DZq6zghEUQCo63GaszhasbsY7jdmG5fnes"},{"name":"Exit Liquidity Ed","addr":"DzVLyqf2KvnySByvXyUFReDzYLPMASH3a9t2hsj2SUsf"},{"name":"Almost Annie","addr":"FcW7GcGVZ31JaeZfxr9VxsjWLU3xctWZ543vtZosPXmw"},{"name":"Reindeer Dip Rick","addr":"3tCvSsdUFM4PgZa1xk5ppgnG1aeTCx6VHjzSJEp41yew"},{"name":"Snowstorm Sam","addr":"4ee9nnmqWV7uCjS3XNDZcXwcxEHVG8LuJFcXpj53iJNA"},{"name":"Diamond Dana","addr":"FhYQGeEMb6vTHmBTtrHPDoBNqwvrgVWhGQUBxigECzRN"}];
+function renderExamples() {
+  $('exlist').innerHTML = EXAMPLES.map(e => {
+    const p = profile(e.addr);
+    return `<div class="item"><span class="rk">${p.score}</span>
+      <div class="w"><span class="exname">${esc(e.name)}</span><span class="why">${esc(p.title)}</span><div class="exline">\u201c${esc(p.line)}\u201d</div><small>${esc(short(e.addr))}<button class="ghost tiny" data-run="${esc(e.addr)}">Run this wallet</button></small></div>
+      <span class="badge ${p.nice ? 'nice' : 'naughty'}">${p.nice ? 'Nice' : 'Naughty'}</span></div>`;
+  }).join('');
+}
+$('exlist').onclick = e => {
+  const b = e.target.closest('button[data-run]'); if (!b) return;
+  S.mode = 'wallet'; $('wal').value = b.dataset.run; checkWallet();
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) {}
+};
+
+/* ---------- handlers ---------- */
+$('modes').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.m; setMsg(''); syncView(); };
+$('wgo').onclick = checkWallet;
+$('wal').onkeydown = e => { if (e.key === 'Enter') checkWallet(); };
+document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { $('wal').value = b.dataset.w; checkWallet(); });
+$('wcopy').onclick = async () => { if (!S.wallet) return; const t = shareText(S.wallet) + '\n' + walletUrl(S.wallet); try { await navigator.clipboard.writeText(t); setMsg('Result copied.'); } catch (e) { setMsg(t); } };
+$('wlink').onclick = async () => { if (!S.wallet) return; const u = walletUrl(S.wallet); try { await navigator.clipboard.writeText(u); setMsg('Link copied. It contains this wallet address.'); } catch (e) { setMsg(u); } };
 $('go').onclick = scan;
 document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { $('ca').value = b.dataset.ex; scan(); });
 $('ca').onkeydown = e => { if (e.key === 'Enter') scan(); };
-$('nice').oninput = () => { $('nv').textContent = $('nice').value; if (S.rows.length) render(); };
+$('ca').oninput = () => { const v = $('ca').value.trim(); $('solscan').href = B58.test(v) ? 'https://solscan.io/token/' + v + '#holders' : 'https://solscan.io/'; };
 $('me').oninput = () => { if (S.rows.length) render(); };
-$('reroll').onclick = () => { S.salt = String(Math.floor(Math.random() * 1e9)); render(); };
 $('more').onclick = () => { S.shown += 200; render(); };
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.filter = b.dataset.f; S.shown = 100; [...$('tabs').children].forEach(x => x.classList.toggle('on', x === b)); render(); };
+$('file').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $('imptxt').value = r.result; }; r.readAsText(f); };
+$('impgo').onclick = async () => {
+  const p = parseImport($('imptxt').value);
+  if (!p.list.length) return setMsg('No full wallet addresses found. Use Solscan\u2019s Export CSV, because copying the table only gives shortened addresses.', true);
+  S.sym = ''; const ca = $('ca').value.trim();
+  try { await finish(p.list, p.supply, B58.test(ca) ? ca : 'import', 'Imported list of ' + p.list.length.toLocaleString() + ' wallets.'); }
+  catch (e) { setMsg(e.message || String(e), true); }
+};
 $('link').onclick = async () => {
-  const u = location.origin + location.pathname + '?ca=' + S.mint + '&nice=' + $('nice').value + '&skip=' + $('skip').value + '&salt=' + S.salt;
-  try { await navigator.clipboard.writeText(u); setMsg('Link copied. Your settings and the same verdicts are in it (not your API key).'); } catch (e) { setMsg(u); }
+  if (S.mint === 'import') return setMsg('An imported list can\u2019t be put in a link. Download the CSV or share a screenshot instead.');
+  const u = location.origin + location.pathname + '?ca=' + S.mint + '&skip=' + $('skip').value;
+  try { await navigator.clipboard.writeText(u); setMsg('Link copied. It carries your settings (not your API key).'); } catch (e) { setMsg(u); }
 };
 $('csv').onclick = () => {
-  const rows = ['rank,wallet,balance,percent_supply,verdict,reason', ...S.view.map((x, i) => [i + 1, x.owner, x.bal, S.supply ? x.bal / S.supply * 100 : 0, x.nice ? 'nice' : 'naughty', '"' + x.why + '"'].join(','))];
+  const rows = ['rank,wallet,balance,percent_supply,verdict,score,title', ...S.view.map((x, i) => [i + 1, x.owner, x.bal, S.supply ? x.bal / S.supply * 100 : 0, x.nice ? 'nice' : 'naughty', x.score, '"' + x.title + '"'].join(','))];
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' })); a.download = 'naughty-or-nice.csv'; a.click();
 };
 try { $('key').value = localStorage.getItem('nn_key') || ''; } catch (e) {}
 $('key').onchange = () => { try { localStorage.setItem('nn_key', keyVal()); } catch (e) {} };
 (function init() {
+  renderExamples();
   const q = new URLSearchParams(location.search);
-  if (q.get('nice')) { $('nice').value = q.get('nice'); $('nv').textContent = q.get('nice'); }
   if (q.get('skip')) $('skip').value = q.get('skip');
-  if (q.get('salt')) S.salt = q.get('salt');
-  if (q.get('ca')) { $('ca').value = q.get('ca'); scan(); }
+  if (q.get('ca')) { S.mode = 'token'; $('ca').value = q.get('ca'); $('ca').oninput(); syncView(); scan(); }
+  else if (q.get('wallet')) { $('wal').value = q.get('wallet'); checkWallet(); }
+  else syncView();
 })();
 </script>
 </body>
